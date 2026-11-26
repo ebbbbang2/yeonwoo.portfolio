@@ -1,0 +1,545 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PeakGuard — 이연우 포트폴리오</title>
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              main: '#0D0D0D',
+              secondary: '#666666',
+              muted: '#8E8E8E',
+              border: '#E5E5E5',
+              subtle: '#FAFAFA',
+              accent: '#438568',
+              accentLight: '#EBF4F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E5E5E5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C4C4C4;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0D0D0D] font-sans antialiased selection:bg-[#438568] selection:text-white min-h-screen">
+<div class="flex min-h-screen max-w-[1280px] mx-auto border-x border-[#E5E5E5] bg-white">
+<!-- BEGIN: FixedSidebar (Home 및 Kurly 화면과 100% 동일) -->
+<aside class="w-[260px] min-w-[260px] max-w-[260px] flex-shrink-0 border-r border-[#F2F2F2] flex flex-col justify-between sticky top-0 h-screen p-6 select-none bg-white z-20 hidden md:flex" data-purpose="sidebar-navigation">
+<!-- Top Section: Logo & Nav -->
+<div class="space-y-6">
+<!-- Site Brand / Header -->
+<div class="space-y-1">
+<a class="text-[18px] font-semibold text-[#0D0D0D] tracking-tight block hover:opacity-80 transition-opacity" href="index.html#about">
+            yeonwoo.dev
+          </a>
+<p class="text-xs text-[#8E8E8E]">Personal Portfolio</p>
+</div>
+<div class="h-px bg-[#F2F2F2] w-full"></div>
+<!-- Personal Info -->
+<div class="space-y-0.5">
+<h2 class="text-[16px] font-semibold text-[#0D0D0D]">이연우</h2>
+<p class="text-[13px] font-normal text-[#8E8E8E]">Planning · IT · Data</p>
+</div>
+<!-- CONTACT Section -->
+<div class="pt-2 border-b border-[#F2F2F2] pb-6" data-purpose="sidebar-contact"><div class="text-[11px] font-medium uppercase tracking-wider text-[#8E8E8E] mb-2">CONTACT</div><div><a class="flex items-center gap-2 text-[13px] text-[#666666] hover:text-[#438568] transition-colors mb-2.5 font-normal" href="mailto:ooooyeon@naver.com"><svg class="w-3.5 h-3.5 text-current flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0l-9.75 6.5-9.75-6.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="truncate text-[13px] font-normal">ooooyeon@naver.com</span></a><a class="flex items-center gap-2 text-[13px] text-[#666666] hover:text-[#438568] transition-colors font-normal" href="tel:010-5247-7923"><svg class="w-3.5 h-3.5 text-current flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="text-[13px] font-normal">010-5247-7923</span></a></div></div>
+<!-- Navigation Links -->
+<nav class="space-y-1 pt-4"><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" href="index.html#about"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>About</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" href="index.html#experience"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Experience</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" href="index.html#skills"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6.429 9.75L2.25 12l4.179 2.25m11.142 0L21.75 12l-4.179-2.25m-11.142 0l4.179 2.25 4.179-2.25m-8.358 4.5l4.179 2.25 4.179-2.25" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Skills</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#0D0D0D] bg-[#F4F4F5] font-medium rounded-md transition-colors" href="index.html#projects"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Projects</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" href="index.html#workflow"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Workflow</span></a></nav><div class="mt-6 border-t border-[#F2F2F2]"></div><div class="mt-5"><a href="./resume.pdf" download="resume.pdf" class="w-full h-[44px] px-[14px] flex items-center justify-between bg-[#EBF4F0] hover:bg-[#DEEFE8] border border-[#D1E4DA] rounded-[6px] transition-colors"><span class="text-[14px] font-medium text-[#438568]">이력서</span><svg class="w-4 h-4 text-[#438568]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></a></div>
+</div>
+<!-- Bottom Links -->
+
+</aside>
+<!-- END: FixedSidebar -->
+<!-- Mobile Header -->
+<div class="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-[#E5E5E5] px-4 py-3 flex items-center justify-between">
+<span class="font-bold text-sm tracking-tight text-[#0D0D0D]">yeonwoo.dev</span>
+<div class="flex items-center space-x-3 text-xs">
+<a class="text-[#666666] hover:text-[#0D0D0D]" href="index.html#about">About</a>
+<a class="text-[#666666] hover:text-[#0D0D0D]" href="index.html#projects">Projects</a>
+</div>
+</div>
+<!-- BEGIN: Main Content -->
+<main class="flex-1 w-full max-w-[960px] px-6 sm:px-12 md:px-14 py-10 md:py-14 space-y-10 pt-16 md:pt-14 bg-[#FCFCFC] pb-12 h-auto" data-purpose="main-content"><!-- Back Navigation -->
+<div>
+  <a class="inline-flex items-center gap-2 text-[13px] font-normal text-[#666666] hover:text-[#0D0D0D] transition-colors group" href="index.html#projects">
+    <span class="transition-transform group-hover:-translate-x-1">←</span>
+    <span>Back to Projects</span>
+  </a>
+</div>
+
+<!-- 01 / OVERVIEW -->
+<section class="space-y-3" id="overview"><div class="flex items-center gap-2">
+    <span class="text-[12px] font-medium text-[#438568]">PROJECT 02</span>
+    <span class="text-xs text-[#8E8E8E]">/</span>
+    <span class="text-[12px] px-2 py-0.5 bg-[#EBF4F0] text-[#438568] border border-[#D1E7DD] rounded font-medium">In Progress</span>
+  </div>
+  <h1 class="text-[32px] font-bold text-[#0D0D0D] leading-[1.35] tracking-[-0.025em]">PeakGuard</h1>
+  <p class="text-[16px] font-semibold text-[#438568] leading-snug">
+    스마트빌딩 전력 피크 예측 및 의사결정 지원 시스템
+  </p>
+  <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+    전력 데이터를 분석하고 피크 발생 위험을 예측하여 관리자의 대응을 지원합니다.
+  </p>
+  <div class="pt-1 flex items-center gap-2 text-[13px] text-[#666666]">
+    <span class="text-[12px] font-medium text-[#8E8E8E] uppercase tracking-wider">MY ROLE</span>
+    <span class="font-medium text-[#0D0D0D] bg-white border border-[#E5E5E5] px-2.5 py-1 rounded text-[13px]">서비스 기획 · 데이터 분석</span>
+  </div></section>
+
+<div class="h-px bg-[#E5E5E5] w-full"></div>
+
+<!-- 02 / SERVICE DEMO -->
+<section class="space-y-5" id="service-demo"><div class="space-y-1">
+    <span class="text-[12px] font-medium text-[#8E8E8E] tracking-wider">02 / SERVICE DEMO</span>
+    <h2 class="text-[24px] font-semibold text-[#0D0D0D] leading-[1.35] tracking-[-0.025em]">Service Demo</h2>
+  </div>
+
+  <!-- Image Preview Container with Click-to-Zoom -->
+  <div class="space-y-2"><div class="relative group cursor-pointer border border-[#E5E5E5] rounded-lg overflow-hidden bg-[#171B22] max-w-[800px] mx-auto w-full" onclick="openImageModal()">
+  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUer5puaSxFKwZa4kQJ1d9psf_IOpVKiJsvUuBFIdUdoAJomN9XapcHOCTXLA0KakXDB9c98THKuG0fQBQxUyHENPNQQKrSr4P36RHHzWPJ-BjJLOqOx5ZwlTV1gGHrNVDv3mq05yqxfNXQGSKE0gEOhFvtMP5b97fj11_fZ4LT5st2UdukbxT7lHJlTHUsQQAJHDBELeSrf84nP8PuhsIC1zBmcyxPsBQjQo3rjskDq-v3t3JupZl" alt="PeakGuard 관리자 인터페이스 시연" class="w-full h-auto object-contain block hover:opacity-95 transition-opacity mx-auto">
+  <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+    <span class="p-2 bg-black/75 text-white rounded-full flex items-center justify-center shadow-lg backdrop-blur">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"></path>
+      </svg>
+    </span>
+  </div>
+</div>
+<div class="flex items-center justify-between px-1 text-[13px] font-normal text-[#8E8E8E] max-w-[800px] mx-auto">
+  <span>PeakGuard 관리자 시연 화면</span>
+  <button type="button" onclick="openImageModal()" class="hover:text-[#0D0D0D] transition-colors p-1" aria-label="확대보기">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"></path>
+    </svg>
+  </button>
+</div></div>
+
+  <!-- Interactive Demo CTA -->
+  <div class="pt-2 flex flex-col items-center gap-2 text-center">
+    <a href="./peakguard_demo.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D0D0D] text-white text-[14px] font-medium rounded-lg hover:bg-[#262626] transition-colors shadow-xs">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4"></path>
+      </svg>
+      <span>관리자 화면 시연하기</span>
+      <span class="text-white/70">↗</span>
+    </a>
+    <span class="text-[13px] font-normal text-[#8E8E8E]">실증 데이터 재생 기반 인터랙티브 데모</span>
+  </div>
+
+  <!-- Integrated Key Features (4 Items) -->
+  <div class="pt-2">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="p-3.5 bg-white border border-[#E5E5E5] rounded-lg text-center space-y-1.5">
+        <div class="w-7 h-7 mx-auto rounded-full bg-[#EBF4F0] text-[#438568] flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"></path>
+          </svg>
+        </div>
+        <h4 class="text-[13px] font-semibold text-[#0D0D0D]">피크 예측 및 경보</h4>
+        <p class="text-[12px] font-normal text-[#8E8E8E]">선행 피크 위험 조기 감지</p>
+      </div>
+      <div class="p-3.5 bg-white border border-[#E5E5E5] rounded-lg text-center space-y-1.5">
+        <div class="w-7 h-7 mx-auto rounded-full bg-[#FAFAFA] text-[#0D0D0D] border border-[#E5E5E5] flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"></path>
+          </svg>
+        </div>
+        <h4 class="text-[13px] font-semibold text-[#0D0D0D]">호실별 전력 분석</h4>
+        <p class="text-[12px] font-normal text-[#8E8E8E]">점검 대상 호실 선별</p>
+      </div>
+      <div class="p-3.5 bg-white border border-[#E5E5E5] rounded-lg text-center space-y-1.5">
+        <div class="w-7 h-7 mx-auto rounded-full bg-[#FAFAFA] text-[#0D0D0D] border border-[#E5E5E5] flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h4 class="text-[13px] font-semibold text-[#0D0D0D]">피크 이력 분석</h4>
+        <p class="text-[12px] font-normal text-[#8E8E8E]">기간별 패턴 및 이력 점검</p>
+      </div>
+      <div class="p-3.5 bg-white border border-[#E5E5E5] rounded-lg text-center space-y-1.5">
+        <div class="w-7 h-7 mx-auto rounded-full bg-[#FAFAFA] text-[#0D0D0D] border border-[#E5E5E5] flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path>
+          </svg>
+        </div>
+        <h4 class="text-[13px] font-semibold text-[#0D0D0D]">모델 성능 비교</h4>
+        <p class="text-[12px] font-normal text-[#8E8E8E]">오차율 및 감지율 평가</p>
+      </div>
+    </div>
+  </div></section>
+
+<div class="h-px bg-[#E5E5E5] w-full"></div>
+
+<!-- 03 / PROBLEM & SOLUTION -->
+<section class="space-y-4" id="problem-solution"><div class="space-y-1">
+    <span class="text-[12px] font-medium text-[#8E8E8E] tracking-wider">03 / PROBLEM &amp; SOLUTION</span>
+    <h2 class="text-[24px] font-semibold text-[#0D0D0D] leading-[1.35] tracking-[-0.025em]">현장의 구조적 문제와 해결 방안</h2>
+  </div>
+
+  <!-- 2-column cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="p-5 border border-[#E5E5E5] rounded-lg bg-white space-y-2">
+      <div class="text-[12px] font-medium text-[#8E8E8E] uppercase tracking-wider">PROBLEM / 문제 정의</div>
+      <h3 class="text-[16px] font-semibold text-[#0D0D0D]">전력 피크 사전 대응의 어려움</h3>
+      <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+        피크 발생 위험과 점검 대상을 미리 판단하기 어려움.
+      </p>
+    </div>
+    <div class="p-5 border border-[#E5E5E5] rounded-lg bg-white space-y-2">
+      <div class="text-[12px] font-medium text-[#438568] uppercase tracking-wider">SOLUTION / 해결 방안</div>
+      <h3 class="text-[16px] font-semibold text-[#0D0D0D]">데이터 기반 의사결정 지원</h3>
+      <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+        전력 예측 및 위험도 분석을 통한 관리자 대응 지원.
+      </p>
+    </div>
+  </div>
+
+  <!-- Integrated mini horizontal pipeline -->
+  <div class="p-4 border border-[#E5E5E5] rounded-lg bg-[#FAFAFA]">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-[13px] font-medium text-[#0D0D0D]">
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-white border border-[#E5E5E5] text-[#438568] text-[11px] flex items-center justify-center font-bold">1</span>
+        <span>데이터 수집</span>
+      </div>
+      <span class="text-[#8E8E8E]">→</span>
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-white border border-[#E5E5E5] text-[#438568] text-[11px] flex items-center justify-center font-bold">2</span>
+        <span>데이터 전처리</span>
+      </div>
+      <span class="text-[#8E8E8E]">→</span>
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-white border border-[#E5E5E5] text-[#438568] text-[11px] flex items-center justify-center font-bold">3</span>
+        <span>AI 예측</span>
+      </div>
+      <span class="text-[#8E8E8E]">→</span>
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-white border border-[#E5E5E5] text-[#438568] text-[11px] flex items-center justify-center font-bold">4</span>
+        <span>Guard 판단</span>
+      </div>
+      <span class="text-[#8E8E8E]">→</span>
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-[#438568] text-white text-[11px] flex items-center justify-center font-bold">5</span>
+        <span class="text-[#438568] font-semibold">대응 지원</span>
+      </div>
+    </div>
+  </div></section>
+
+<div class="h-px bg-[#E5E5E5] w-full"></div>
+
+<!-- 04 / MY CONTRIBUTION -->
+<section class="space-y-4" id="my-contribution"><div class="space-y-1">
+    <span class="text-[12px] font-medium text-[#8E8E8E] tracking-wider">04 / MY CONTRIBUTION</span>
+    <h2 class="text-[24px] font-semibold text-[#0D0D0D] leading-[1.35] tracking-[-0.025em]">Service Planning &amp; Data Analysis</h2>
+  </div>
+
+  <div class="border border-[#E5E5E5] rounded-lg bg-white divide-y divide-[#E5E5E5]">
+    <div class="p-4 flex items-start gap-3.5">
+      <span class="text-[13px] font-semibold text-[#438568] pt-0.5">01</span>
+      <div class="space-y-0.5">
+        <h3 class="text-[16px] font-semibold text-[#0D0D0D]">요구사항 분석 및 서비스 기획</h3>
+        <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+          기업 멘토링을 통한 요구사항 구체화 및 서비스 구조 검토
+        </p>
+      </div>
+    </div>
+    <div class="p-4 flex items-start gap-3.5">
+      <span class="text-[13px] font-semibold text-[#438568] pt-0.5">02</span>
+      <div class="space-y-0.5">
+        <h3 class="text-[16px] font-semibold text-[#0D0D0D]">데이터 및 모델링 구조 검토</h3>
+        <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+          시계열 데이터와 예측 모델 적용 방식 분석
+        </p>
+      </div>
+    </div>
+    <div class="p-4 flex items-start gap-3.5">
+      <span class="text-[13px] font-semibold text-[#438568] pt-0.5">03</span>
+      <div class="space-y-0.5">
+        <h3 class="text-[16px] font-semibold text-[#0D0D0D]">모델링 코드 점검 및 개선 방안</h3>
+        <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+          RF 모델 용량 증가 원인 분석 및 파일 관리 구조 개선안 검토
+        </p>
+      </div>
+    </div>
+  </div></section>
+
+<div class="h-px bg-[#E5E5E5] w-full"></div>
+
+<!-- 05 / TROUBLESHOOTING (Model & Pipeline Optimization) -->
+<section class="space-y-6" id="troubleshooting"><div class="space-y-1">
+    <span class="text-[12px] font-medium text-[#8E8E8E] tracking-wider">05 / TROUBLESHOOTING</span>
+    <h2 class="text-[24px] font-semibold text-[#0D0D0D] leading-[1.35] tracking-[-0.025em]">1.7GB까지 증가한 모델링 결과 파일 분석</h2>
+  </div>
+
+  <!-- 7-1. Root Causes -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-1.5">
+      <div class="text-[12px] font-medium text-[#8E8E8E]">CAUSE 01</div>
+      <h3 class="text-[16px] font-semibold text-[#0D0D0D]">ZIP 중첩 구조</h3>
+      <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+        이전 단계 결과 파일 반복 저장으로 용량이 기하급수적으로 누적됨.
+      </p>
+    </div>
+    <div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-1.5">
+      <div class="text-[12px] font-medium text-[#8E8E8E]">CAUSE 02</div>
+      <h3 class="text-[16px] font-semibold text-[#0D0D0D]">RF 모델 비대화</h3>
+      <p class="text-[15px] font-normal text-[#666666] leading-[1.7] tracking-[-0.01em]">
+        선행시간별 모델 생성 및 무압축 저장으로 인한 파일 크기 증가.
+      </p>
+    </div>
+  </div>
+
+  <!-- 7-2. Step-by-step file size bar chart -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white p-5 space-y-3.5">
+    <div class="text-[12px] font-medium text-[#8E8E8E] uppercase tracking-wider">단계별 결과 파일 크기 추이</div>
+    <div class="space-y-2.5">
+      <!-- STEP 5 -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[13px]">
+          <span class="text-[#0D0D0D] font-medium">STEP 5</span>
+          <span class="text-[#666666]">173 MB</span>
+        </div>
+        <div class="w-full bg-[#F4F4F5] rounded-full h-2 overflow-hidden">
+          <div class="bg-[#A1A1AA] h-2 rounded-full" style="width: 10%"></div>
+        </div>
+      </div>
+      <!-- STEP 6 -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[13px]">
+          <div class="flex items-center gap-2">
+            <span class="text-[#0D0D0D] font-medium">STEP 6 (RF 모델링)</span>
+            <span class="text-[11px] font-medium px-1.5 py-0.2 bg-[#EBF4F0] text-[#438568] rounded">+1,485MB 급증</span>
+          </div>
+          <span class="text-[#438568] font-bold">1,658 MB</span>
+        </div>
+        <div class="w-full bg-[#F4F4F5] rounded-full h-2 overflow-hidden">
+          <div class="bg-[#438568] h-2 rounded-full" style="width: 96%"></div>
+        </div>
+      </div>
+      <!-- STEP 7 -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[13px]">
+          <span class="text-[#0D0D0D] font-medium">STEP 7</span>
+          <span class="text-[#666666]">1,692 MB</span>
+        </div>
+        <div class="w-full bg-[#F4F4F5] rounded-full h-2 overflow-hidden">
+          <div class="bg-[#A1A1AA] h-2 rounded-full" style="width: 98%"></div>
+        </div>
+      </div>
+      <!-- STEP 8 -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[13px]">
+          <span class="text-[#0D0D0D] font-medium">STEP 8</span>
+          <span class="text-[#666666]">1,717 MB</span>
+        </div>
+        <div class="w-full bg-[#F4F4F5] rounded-full h-2 overflow-hidden">
+          <div class="bg-[#A1A1AA] h-2 rounded-full" style="width: 99%"></div>
+        </div>
+      </div>
+      <!-- STEP 9 -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[13px]">
+          <span class="text-[#0D0D0D] font-medium">STEP 9</span>
+          <span class="text-[#666666]">1,729 MB</span>
+        </div>
+        <div class="w-full bg-[#F4F4F5] rounded-full h-2 overflow-hidden">
+          <div class="bg-[#A1A1AA] h-2 rounded-full" style="width: 100%"></div>
+        </div>
+      </div>
+    </div>
+    <p class="text-[12px] font-normal text-[#8E8E8E] pt-2 border-t border-[#F2F2F2]">
+      * 단계별 결과 파일 크기를 기준으로 분석한 수치입니다.
+    </p>
+  </div>
+
+  <!-- 7-3. Core Improvements & Impact -->
+  <div class="space-y-3">
+    <div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-2">
+      <div class="text-[12px] font-medium text-[#438568] uppercase tracking-wider">핵심 개선 방향</div>
+      <ul class="text-[15px] font-normal text-[#666666] space-y-1 leading-[1.7] tracking-[-0.01em] list-disc list-inside">
+        <li>단계별 ZIP 독립 저장 및 SHA-256 검증</li>
+        <li>STEP6~10의 파일 저장 및 읽기 구조 개선 (읽기/저장 구조 함께 수정 필요)</li>
+        <li>RF 모델 설정 및 압축 저장 방식 검토</li>
+      </ul>
+    </div>
+    <div class="p-3.5 border border-[#438568] bg-[#EBF4F0] rounded-lg text-xs space-y-1">
+      <div class="flex items-center gap-2 text-[#438568] font-bold">
+        <span class="text-[13px]">STEP8 ZIP 구조 개선 예상 효과:</span>
+        <span class="text-[13px] font-semibold">1.72GB → 약 25MB</span>
+      </div>
+      <p class="text-[12px] font-normal text-[#666666]">
+        * 실제 적용 완료 수치가 아닌 개선 예상치입니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 7-4. Random Forest Comparison -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white p-5 space-y-3.5">
+    <div class="text-[12px] font-medium text-[#8E8E8E] uppercase tracking-wider">Random Forest 모델 비교</div>
+    <div class="text-[15px] font-normal text-[#666666] space-y-1 leading-[1.7] tracking-[-0.01em]">
+      <p>• <span class="text-[#0D0D0D] font-semibold">기존 모델:</span> 선행시간별 개별 모델 생성 및 무압축 저장</p>
+      <p>• <span class="text-[#0D0D0D] font-semibold">저장소 모델:</span> 선행시간 변수 통합 및 joblib 압축 저장 (약 118MB: 건물+채널 압축 합계)</p>
+    </div>
+    <div class="border border-[#E5E5E5] rounded overflow-hidden">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="border-b border-[#E5E5E5] bg-[#FAFAFA] text-[#8E8E8E]">
+            <th class="py-2.5 px-4 font-medium text-[12px]">평가 항목</th>
+            <th class="py-2.5 px-4 font-medium text-[12px]">기존 STEP6 RF</th>
+            <th class="py-2.5 px-4 font-medium text-[#438568] text-[12px]">저장소 RF</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E5E5E5] text-[13px]">
+          <tr>
+            <td class="py-2.5 px-4 font-medium text-[#0D0D0D]">검증 MAE</td>
+            <td class="py-2.5 px-4 text-[#666666]">0.604</td>
+            <td class="py-2.5 px-4 text-[#438568] font-medium">0.590</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-4 font-medium text-[#0D0D0D]">시험 MAE</td>
+            <td class="py-2.5 px-4 text-[#666666]">0.585</td>
+            <td class="py-2.5 px-4 text-[#438568] font-medium">0.540</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[12px] font-normal text-[#8E8E8E] leading-relaxed">
+      * MAE는 낮을수록 예측 오차가 작습니다. 두 비교 모델의 입력 변수가 다르므로 모델 경량화 설정만으로 예측 성능이 개선되었다고 단정하지 않습니다.
+    </p>
+  </div></section>
+
+<div class="h-px bg-[#E5E5E5] w-full"></div>
+
+<!-- 06 / TECHNOLOGY STACK -->
+<section class="space-y-4" id="technology-stack"><div class="space-y-1">
+    <span class="text-[12px] font-medium text-[#8E8E8E] tracking-wider">06 / TECHNOLOGY STACK</span>
+    <h2 class="text-[24px] font-semibold text-[#0D0D0D] leading-[1.35] tracking-[-0.025em]">기술 및 분석 환경</h2>
+  </div>
+  <div class="border border-[#E5E5E5] rounded-lg bg-white p-5 divide-y divide-[#E5E5E5]">
+  <div class="py-3.5 first:pt-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+    <span class="w-36 flex-shrink-0 text-[13px] font-medium text-[#666666]">Language</span>
+    <div class="flex flex-wrap gap-1.5">
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">Python</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">JavaScript</span>
+    </div>
+  </div>
+  <div class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+    <span class="w-36 flex-shrink-0 text-[13px] font-medium text-[#666666]">Machine Learning <span class="text-xs text-[#8E8E8E]">(비교 모델)</span></span>
+    <div class="flex flex-wrap gap-1.5">
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">Random Forest</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">LightGBM</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">XGBoost</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">BiLSTM</span>
+    </div>
+  </div>
+  <div class="py-3.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+    <span class="w-36 flex-shrink-0 text-[13px] font-medium text-[#666666]">Data &amp; Storage</span>
+    <div class="flex flex-wrap gap-1.5">
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">joblib</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">pickle</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">ZIP</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">JSON</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">SHA-256</span>
+    </div>
+  </div>
+  <div class="py-3.5 last:pb-0 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+    <span class="w-36 flex-shrink-0 text-[13px] font-medium text-[#666666]">Tools</span>
+    <div class="flex flex-wrap gap-1.5">
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">Google Colab</span>
+      <span class="border border-[#E5E5E5] bg-white text-[#0D0D0D] text-[12px] font-medium px-2.5 py-1 rounded-md">GitHub</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- Bottom Navigation Links -->
+<div class="pt-8 flex items-center justify-between border-t border-[#E5E5E5]"><a class="text-[13px] font-normal text-[#666666] hover:text-[#0D0D0D] transition-colors flex items-center gap-2 group" href="kurly.html">
+    <span class="group-hover:-translate-x-1 transition-transform">←</span>
+    <span>Previous: Kurly Allergy Care AX</span>
+  </a>
+  <a class="text-[13px] font-normal text-[#666666] hover:text-[#0D0D0D] transition-colors flex items-center gap-2 group" href="index.html#projects">
+    <span>Back to Projects</span>
+  </a></div>
+
+<!-- Footer -->
+<footer class="pt-10 pb-12 text-center text-[13px] font-normal text-[#8E8E8E] tracking-widest uppercase">
+  © 2026 YEONWOO. PORTFOLIO
+</footer></main>
+<!-- END: Main Content -->
+</div>
+<!-- Toast Notification (for Resume click) -->
+<!-- Image Zoom Modal -->
+<div id="image-zoom-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeImageModal(event)"><div class="relative max-w-6xl w-full bg-[#171B22] border border-[#45494E] rounded-lg overflow-hidden shadow-2xl p-2" onclick="event.stopPropagation()">
+  <div class="flex items-center justify-end px-3 py-1.5 border-b border-[#45494E]/60">
+    <button type="button" onclick="closeImageModal(event)" class="hover:text-white px-2 py-1 rounded bg-white/10 text-white text-xs font-mono">
+      ✕
+    </button>
+  </div>
+  <div class="p-2 overflow-auto max-h-[85vh] flex items-center justify-center">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUer5puaSxFKwZa4kQJ1d9psf_IOpVKiJsvUuBFIdUdoAJomN9XapcHOCTXLA0KakXDB9c98THKuG0fQBQxUyHENPNQQKrSr4P36RHHzWPJ-BjJLOqOx5ZwlTV1gGHrNVDv3mq05yqxfNXQGSKE0gEOhFvtMP5b97fj11_fZ4LT5st2UdukbxT7lHJlTHUsQQAJHDBELeSrf84nP8PuhsIC1zBmcyxPsBQjQo3rjskDq-v3t3JupZl" alt="PeakGuard 대시보드 확대보기" class="max-w-full max-h-[80vh] object-contain rounded">
+  </div>
+</div></div>
+<script>
+  function openImageModal() {
+    const modal = document.getElementById('image-zoom-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+  function closeImageModal(e) {
+    if (e) e.stopPropagation();
+    const modal = document.getElementById('image-zoom-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeImageModal();
+  });
+</script>
+<script>
+    // Resume button feedback toast
+    function handleResumeClick() {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.innerText = '이력서 파일이 준비되었습니다. 곧 다운로드가 진행됩니다.';
+      
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+  </script>
+
+
+</body></html>

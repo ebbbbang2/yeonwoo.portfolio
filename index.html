@@ -1,0 +1,767 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>이연우, IT Portfolio</title>
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<style>
+  body, button, input, select, textarea {
+    font-family: 'SUIT', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    letter-spacing: -0.01em;
+  }
+  /* 터미널 내부 코드 폰트만 JetBrains Mono 엄격 유지 */
+  [data-purpose="interactive-terminal"] pre,
+  [data-purpose="interactive-terminal"] code,
+  [data-purpose="interactive-terminal"] input,
+  [data-purpose="interactive-terminal"] span.font-mono,
+  [data-purpose="interactive-terminal"] * {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+</style>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              main: '#0D0D0D',
+              secondary: '#666666',
+              muted: '#8E8E8E',
+              border: '#E5E5E5',
+              subtle: '#FCFCFC',
+              accent: '#438568',
+              accentLight: '#EBF4F0',
+            },
+            terminal: {
+              bg: '#171B22',
+              border: '#45494E',
+              text: '#E2E8F0',
+              prompt: '#86EFAC',
+              muted: '#9CA3AF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scrollbars">
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAFA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A1A1AA;
+    }
+  </style>
+<style data-purpose="terminal-interaction">
+    .terminal-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#FCFCFC] text-[#0D0D0D] font-sans antialiased selection:bg-[#438568] selection:text-white min-h-screen">
+<div class="flex min-h-screen max-w-[1280px] mx-auto border-x border-[#E5E5E5] bg-white">
+<!-- BEGIN: FixedSidebar -->
+<aside class="w-[260px] flex-shrink-0 border-r border-[#F2F2F2] flex flex-col justify-between sticky top-0 h-screen p-6 select-none bg-white z-20 hidden md:flex" data-purpose="sidebar-navigation">
+<!-- Top Section: Logo & Nav -->
+<div class="space-y-6">
+<!-- Site Brand / Header -->
+<div class="space-y-1">
+<a class="text-[18px] font-semibold text-[#0D0D0D] tracking-tight block hover:opacity-80 transition-opacity" href="#about">
+            yeonwoo.dev
+          </a>
+<p class="text-xs text-[#8E8E8E]">Personal Portfolio</p>
+</div>
+<div class="h-px bg-[#F2F2F2] w-full"></div>
+<!-- Personal Info -->
+<div class="space-y-0.5">
+<h2 class="text-base font-medium text-[#0D0D0D]">이연우</h2>
+<p class="text-xs text-[#8E8E8E]">Planning · IT · Data</p>
+</div><div class="pt-2 border-b border-[#F2F2F2] pb-6" data-purpose="sidebar-contact"><div class="text-[11px] font-medium uppercase tracking-wider text-[#8E8E8E] mb-2.5">CONTACT</div><div class="space-y-2.5"><a href="mailto:ooooyeon@naver.com" class="flex items-center gap-2 text-[13px] font-normal text-[#666666] hover:text-[#438568] transition-colors"><svg class="w-3.5 h-3.5 text-current flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0l-9.75 6.5-9.75-6.5"></path></svg><span class="truncate text-[13px] font-normal">ooooyeon@naver.com</span></a><a href="tel:010-5247-7923" class="flex items-center gap-2 text-[13px] font-normal text-[#666666] hover:text-[#438568] transition-colors"><svg class="w-3.5 h-3.5 text-current flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"></path></svg><span class="text-[13px] font-normal">010-5247-7923</span></a></div></div>
+<!-- Navigation Links -->
+<nav class="space-y-1 pt-5"><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors text-[#0D0D0D] bg-[#F4F4F5] font-medium" data-target="about" href="#about"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>About</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" data-target="experience" href="#experience"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Experience</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" data-target="skills" href="#skills"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6.429 9.75L2.25 12l4.179 2.25m11.142 0L21.75 12l-4.179-2.25m-11.142 0l4.179 2.25 4.179-2.25m-8.358 4.5l4.179 2.25 4.179-2.25" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Skills</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" data-target="projects" href="#projects"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Projects</span></a><a class="sidebar-nav-link flex items-center gap-3 px-3 py-2 text-sm text-[#666666] hover:text-[#0D0D0D] hover:bg-[#F9FAFB] rounded-md transition-colors" data-target="workflow" href="#workflow"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Workflow</span></a></nav><div class="mt-6 pt-5 border-t border-[#F2F2F2]"><a href="./resume.pdf" download="resume.pdf" class="w-full h-[44px] px-[14px] flex items-center justify-between bg-[#EBF4F0] hover:bg-[#DEEFE8] border border-[#D1E4DA] rounded-[6px] transition-colors"><span class="text-[14px] font-medium text-[#438568]">이력서</span><svg class="w-4 h-4 text-[#438568] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></a></div>
+</div>
+<!-- Bottom Links -->
+
+</aside>
+<!-- END: FixedSidebar -->
+<!-- Mobile Top Header Bar -->
+<div class="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur border-b border-[#E5E5E5] px-4 py-3 flex items-center justify-between">
+<span class="font-bold text-sm tracking-tight">yeonwoo.dev</span>
+<div class="flex items-center space-x-3 text-xs">
+<a class="text-gray-600 hover:text-black" href="#about">About</a>
+<a class="text-gray-600 hover:text-black" href="#experience">Experience</a>
+<a class="text-gray-600 hover:text-black" href="#skills">Skills</a>
+<a class="text-gray-600 hover:text-black" href="#projects">Projects</a>
+</div>
+</div>
+<!-- BEGIN: MainContentArea -->
+<main class="flex-1 w-full max-w-[960px] px-6 sm:px-12 md:px-14 py-10 md:py-14 space-y-20 pt-16 md:pt-14 overflow-hidden" data-purpose="main-content">
+<!-- ============================================== -->
+<!-- SECTION 01: ABOUT / HERO                      -->
+<!-- ============================================== -->
+<section class="space-y-8 scroll-mt-6" data-purpose="hero-section" id="about">
+<!-- Section Tagline & Main Title matching IMAGE_1 -->
+<header class="space-y-1.5"><p class="text-[11px] font-semibold tracking-wider text-[#438568] uppercase">PLANNING · TECHNOLOGY · DATA</p><h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0D0D0D]" style="line-height: 1.35; letter-spacing: -0.025em;">이연우, IT Portfolio.</h1></header>
+<!-- INTERACTIVE TERMINAL COMPONENT (matches IMAGE_1) -->
+<div class="bg-[#171B22] border border-[#45494E] rounded-xl overflow-hidden shadow-sm" data-purpose="interactive-terminal">
+<!-- Terminal Title Bar -->
+<div class="bg-[#171B22] border-b border-[#45494E]/60 px-4 py-3 flex items-center justify-between select-none">
+<!-- Traffic Light Window Buttons -->
+<div class="flex items-center space-x-2">
+<span class="w-3 h-3 rounded-full bg-[#FF6058] inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-[#28C840] inline-block"></span>
+</div>
+<!-- Directory Indicator -->
+<span class="text-xs font-mono text-[#9CA3AF]">~/yeonwoo.dev</span>
+</div>
+<!-- Terminal Content Area -->
+<div class="p-5 font-mono text-xs sm:text-sm text-[#E2E8F0] space-y-4">
+<!-- Output log buffer -->
+<div class="space-y-3.5 terminal-scroll max-h-[220px] overflow-y-auto pr-1" id="terminal-history">
+<div>
+<p class="text-[#86EFAC] font-medium">$ whoami</p>
+<p class="text-[#E2E8F0] mt-0.5">Lee Yeonwoo</p>
+</div>
+<div>
+<p class="text-[#86EFAC] font-medium">$ interests</p>
+<p class="text-[#E2E8F0] mt-0.5">Product Planning · Cloud · Data · Backend</p>
+</div>
+</div>
+<!-- Terminal Interactive Input Form -->
+<form class="flex items-center gap-2 pt-1 border-t border-[#45494E]/50" id="terminal-form" onsubmit="event.preventDefault(); processTerminalCommand();">
+<span class="text-[#86EFAC] font-bold text-sm select-none">$</span>
+<div class="relative flex-1">
+<input autocomplete="off" class="w-full bg-[#111419] border border-[#45494E] rounded-full py-1.5 pl-3.5 pr-9 text-xs sm:text-sm text-[#E2E8F0] placeholder-[#9CA3AF] focus:outline-none focus:border-[#86EFAC] focus:ring-0 transition-all font-mono" id="terminal-input" placeholder="Type help..." spellcheck="false" type="text">
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1 transition-colors" title="Execute command" type="submit">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- 01 / ABOUT Introduction Text -->
+<article class="pt-2 space-y-3"><div class="text-xs font-medium text-[#8E8E8E] tracking-wider">01 / ABOUT</div><p class="text-[15px] font-normal text-[#666666] max-w-2xl" style="line-height: 1.7;">연구와 현장 실무 경험을 바탕으로 문제를 분석하고, 기획과 IT 기술을 통해 해결 방안을 만들어갑니다.</p><div class="flex flex-wrap gap-2 pt-2"><span class="text-xs px-3 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#0D0D0D] font-medium">Problem Solving</span><span class="text-xs px-3 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#0D0D0D] font-medium">Product Planning</span><span class="text-xs px-3 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#0D0D0D] font-medium">Data Analysis</span><span class="text-xs px-3 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#0D0D0D] font-medium">Collaboration</span></div></article>
+</section>
+<!-- ============================================== -->
+<!-- SECTION 02: EXPERIENCE                         -->
+<!-- ============================================== -->
+<section class="space-y-6 pt-6 border-t border-[#E5E5E5] scroll-mt-6" data-purpose="experience-section" id="experience"><header class="space-y-1"><span class="text-xs font-medium text-[#8E8E8E] tracking-wider">02 / EXPERIENCE</span><h2 class="text-2xl font-semibold tracking-tight text-[#0D0D0D]" style="line-height: 1.35; letter-spacing: -0.025em;">Experience &amp; Education</h2></header>
+
+<!-- Accordion Timeline List -->
+<div class="space-y-[14px]" id="experience-accordion">
+  <!-- Experience Item 1 -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white overflow-hidden transition-colors hover:bg-[#FAFAFA] cursor-pointer" onclick="toggleAccordion('exp-1')">
+    <div class="p-5 min-h-[96px] flex items-center justify-between">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2.5">
+          <span class="text-[16px] font-semibold text-[#0D0D0D]">스마트인재개발원</span>
+          <span class="text-[11px] px-2 py-0.5 bg-[#EBF4F0] text-[#438568] font-medium rounded">교육 중</span>
+        </div>
+        <p class="text-[14px] text-[#666666]">AI·빅데이터 실무 교육</p>
+        <p class="text-[13px] text-[#8E8E8E] font-normal">2026.06 – 2026.12 (수료 예정)</p>
+      </div>
+      <svg id="icon-exp-1" class="w-4 h-4 text-[#8E8E8E] flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+      </svg>
+    </div>
+    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-[#666666] border-t border-[#F0F0F0] pt-4 bg-[#FCFCFC]" id="content-exp-1">
+      <p>• 머신러닝/딥러닝 기반 데이터 분석 및 AI 서비스 기획 프로젝트 주도</p>
+      <p class="mt-1.5">• FastAPI, LangGraph를 활용한 LLM 에이전트 및 마이크로서비스 백엔드 구축 실무</p>
+    </div>
+  </div>
+
+  <!-- Experience Item 2 -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white overflow-hidden transition-colors hover:bg-[#FAFAFA] cursor-pointer" onclick="toggleAccordion('exp-2')">
+    <div class="p-5 min-h-[96px] flex items-center justify-between">
+      <div class="space-y-1.5">
+        <div class="text-[16px] font-semibold text-[#0D0D0D]">수성건설</div>
+        <p class="text-[14px] text-[#666666]">건설 현장 관리팀</p>
+        <p class="text-[13px] text-[#8E8E8E] font-normal">2021.12 – 2026.05</p>
+      </div>
+      <svg id="icon-exp-2" class="w-4 h-4 text-[#8E8E8E] flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+      </svg>
+    </div>
+    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-[#666666] border-t border-[#F0F0F0] pt-4 bg-[#FCFCFC]" id="content-exp-2">
+      <p>• 공정 및 자재 공급 데이터 트래킹 관리, 현장 안전 프로세스 운영</p>
+      <p class="mt-1.5">• 부서 간 협업 조정 및 실시간 현장 변수 해결 리스크 최소화</p>
+    </div>
+  </div>
+
+  <!-- Experience Item 3 -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white overflow-hidden transition-colors hover:bg-[#FAFAFA] cursor-pointer" onclick="toggleAccordion('exp-3')">
+    <div class="p-5 min-h-[96px] flex items-center justify-between">
+      <div class="space-y-1.5">
+        <div class="text-[16px] font-semibold text-[#0D0D0D]">에이비메디컬</div>
+        <p class="text-[14px] text-[#666666]">의료기기 품질관리</p>
+        <p class="text-[13px] text-[#8E8E8E] font-normal">2021.01 – 2021.12</p>
+      </div>
+      <svg id="icon-exp-3" class="w-4 h-4 text-[#8E8E8E] flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+      </svg>
+    </div>
+    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-[#666666] border-t border-[#F0F0F0] pt-4 bg-[#FCFCFC]" id="content-exp-3">
+      <p>• 생산 공정 검사 표준화 및 품질 통계 분석</p>
+      <p class="mt-1.5">• GMP 가이드라인 준수 문서화 및 불량률 원인 추적 규명</p>
+    </div>
+  </div>
+
+  <!-- Experience Item 4 -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white overflow-hidden transition-colors hover:bg-[#FAFAFA] cursor-pointer" onclick="toggleAccordion('exp-4')">
+    <div class="p-5 min-h-[96px] flex items-center justify-between">
+      <div class="space-y-1.5">
+        <div class="text-[16px] font-semibold text-[#0D0D0D]">순천농식품연구소</div>
+        <p class="text-[14px] text-[#666666]">농식품 성분 분석</p>
+        <p class="text-[13px] text-[#8E8E8E] font-normal">2017.06 – 2018.06</p>
+      </div>
+      <svg id="icon-exp-4" class="w-4 h-4 text-[#8E8E8E] flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+      </svg>
+    </div>
+    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-[#666666] border-t border-[#F0F0F0] pt-4 bg-[#FCFCFC]" id="content-exp-4">
+      <p>• 농산물 유효 성분 HPLC 기기 분석 및 데이터 검증 리포팅</p>
+    </div>
+  </div>
+
+  <!-- Experience Item 5 -->
+  <div class="border border-[#E5E5E5] rounded-lg bg-white overflow-hidden transition-colors hover:bg-[#FAFAFA] cursor-pointer" onclick="toggleAccordion('exp-5')">
+    <div class="p-5 min-h-[96px] flex items-center justify-between">
+      <div class="space-y-1.5">
+        <div class="text-[16px] font-semibold text-[#0D0D0D]">식물생명공학연구소</div>
+        <p class="text-[14px] text-[#666666]">실험 및 데이터 분석</p>
+        <p class="text-[13px] text-[#8E8E8E] font-normal">2013.03 – 2014.12</p>
+      </div>
+      <svg id="icon-exp-4" class="w-4 h-4 text-[#8E8E8E] flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+      </svg>
+    </div>
+    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-[#666666] border-t border-[#F0F0F0] pt-4 bg-[#FCFCFC]" id="content-exp-5">
+      <p>• 유전자 시퀀스 데이터 추출 및 생화학 실험 통계 검정</p>
+    </div>
+  </div>
+</div>
+
+<!-- Education Subsection -->
+<div class="pt-8 mt-8 border-t border-[#F2F2F2]">
+  <h3 class="text-xs font-medium text-[#8E8E8E] uppercase tracking-wider mb-3">Education</h3>
+  <div class="p-5 min-h-[96px] border border-[#E5E5E5] rounded-lg bg-white flex items-center justify-between transition-colors hover:bg-[#FAFAFA]">
+    <div class="flex items-center space-x-4">
+      <div class="w-9 h-9 rounded-full bg-[#FCFCFC] border border-[#E5E5E5] flex items-center justify-center text-[#8E8E8E] flex-shrink-0">
+        <svg class="w-4 h-4 text-[#8E8E8E]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"></path>
+        </svg>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-[16px] font-semibold text-[#0D0D0D]">순천대학교</p>
+        <p class="text-[14px] text-[#666666]">생물환경학과</p>
+        <p class="text-[13px] text-[#8E8E8E]">학사 졸업 (2015.02 졸업)</p>
+      </div>
+    </div>
+    <span class="text-xs text-[#8E8E8E] font-medium px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded hidden sm:inline-block">학사</span>
+  </div>
+</div><div class="pt-8 mt-8 border-t border-[#F2F2F2]"><h3 class="text-xs font-medium text-[#8E8E8E] uppercase tracking-wider mb-3">Certifications &amp; Licenses</h3><div class="border border-[#E5E5E5] rounded-lg bg-white p-5 divide-y divide-[#E5E5E5]"><div class="pb-4 flex items-center justify-between gap-4"><div class="flex items-center space-x-4"><div class="w-9 h-9 rounded-lg bg-[#EBF4F0] flex items-center justify-center text-[#438568] flex-shrink-0"><svg class="w-4 h-4 text-[#438568]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"></path></svg></div><div class="space-y-0.5"><p class="text-[15px] sm:text-[16px] font-semibold text-[#0D0D0D]">AI-901: Microsoft Azure AI Fundamentals</p><p class="text-[14px] text-[#666666]">Microsoft</p></div></div><span class="text-[13px] text-[#8E8E8E] font-normal flex-shrink-0">2026.11</span></div><div class="pt-4 flex items-center justify-between gap-4"><div class="flex items-center space-x-4"><div class="w-9 h-9 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center text-[#8E8E8E] flex-shrink-0"><svg class="w-4 h-4 text-[#666666]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15A2.25 2.25 0 002.25 6.75v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.364a4.125 4.125 0 00-6.338 0 .75.75 0 00.569 1.261h5.2a.75.75 0 00.569-1.261z"></path></svg></div><div class="space-y-0.5"><p class="text-[15px] sm:text-[16px] font-semibold text-[#0D0D0D]">2종 보통 운전면허</p><p class="text-[14px] text-[#666666]">운전면허시험관리단</p></div></div><span class="text-[13px] text-[#8E8E8E] font-normal flex-shrink-0">2012.02</span></div></div></div></section>
+<!-- ============================================== -->
+<!-- SECTION 03: SKILLS                             -->
+<!-- ============================================== -->
+<section class="space-y-6 pt-6 border-t border-[#E5E5E5] scroll-mt-6" data-purpose="skills-section" id="skills">
+<header class="space-y-1"><span class="text-xs font-medium text-[#8E8E8E] tracking-wider">03 / SKILLS</span><h2 class="text-2xl font-semibold tracking-tight text-[#0D0D0D]" style="line-height: 1.35; letter-spacing: -0.025em;">Technical &amp; Planning Skills</h2></header>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Planning -->
+<div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-2.5">
+<h3 class="text-xs font-bold font-mono uppercase text-[#0D0D0D] flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#438568]"></span>
+              Planning
+            </h3>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">요구사항 분석</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">서비스 기획</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">프로세스 설계</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">사용자 시나리오</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Google Stitch</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Canva</span>
+</div>
+</div>
+<!-- Development -->
+<div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-2.5">
+<h3 class="text-xs font-bold font-mono uppercase text-[#0D0D0D] flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#438568]"></span>
+              Development
+            </h3>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Python</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">FastAPI</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">REST API</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">JavaScript</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">SQL</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">HTML / CSS</span>
+</div>
+</div>
+<!-- AI & Data -->
+<div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-2.5">
+<h3 class="text-xs font-bold font-mono uppercase text-[#0D0D0D] flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#438568]"></span>
+              AI &amp; Data
+            </h3>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Pandas</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">NumPy</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Scikit-learn</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">TensorFlow</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Keras</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">LangChain</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">LangGraph</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">OCR</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">NER</span>
+</div>
+</div>
+<!-- Database & Infra -->
+<div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-2.5">
+<h3 class="text-xs font-bold font-mono uppercase text-[#0D0D0D] flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#438568]"></span>
+              Database &amp; Infra
+            </h3>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Oracle</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">MariaDB</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">SQLite</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Linux</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Docker</span>
+</div>
+</div>
+<!-- Collaboration & Tools -->
+<div class="p-4 border border-[#E5E5E5] rounded-lg bg-white space-y-2.5 md:col-span-2">
+<h3 class="text-xs font-bold font-mono uppercase text-[#0D0D0D] flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#438568]"></span>
+              Collaboration &amp; Tools
+            </h3>
+<div class="flex flex-wrap gap-1.5">
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Git</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">GitHub</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Google Colab</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">Jupyter Notebook</span>
+<span class="text-xs px-2.5 py-1 bg-[#FCFCFC] border border-[#E5E5E5] rounded text-[#333]">pytest</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================== -->
+<!-- SECTION 04: PROJECTS                           -->
+<!-- ============================================== -->
+<section class="space-y-6 pt-6 border-t border-[#E5E5E5] scroll-mt-6" data-purpose="projects-section" id="projects">
+<header class="space-y-1"><span class="text-xs font-medium text-[#8E8E8E] tracking-wider">04 / PROJECTS</span><h2 class="text-2xl font-semibold tracking-tight text-[#0D0D0D]" style="line-height: 1.35; letter-spacing: -0.025em;">Selected Projects</h2></header>
+<div class="space-y-6">
+<!-- PROJECT 01: Kurly Allergy Care AX -->
+<article class="p-5 border border-[#E5E5E5] rounded-xl hover:border-gray-400 transition-colors bg-white" data-purpose="project-card">
+<div class="flex flex-col sm:flex-row gap-5 items-start">
+<!-- Thumbnail with modal trigger -->
+<div class="w-full sm:w-[220px] h-[140px] flex-shrink-0 rounded-lg overflow-hidden border border-[#E5E5E5] bg-gray-50 relative group cursor-pointer" onclick="openModal('modal-kurly')">
+<img alt="Kurly Allergy Care AX 서비스 화면" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJBfmrVtvKew9t_8xFF8kzPgBDZUz99y6uuEjId6tE4cExPeADt5biPR_WDB2fESlesXArOl4O7IiJewob5EaB_Z6WM89YOYq_9lWfgoOzucLe8IiKeDI7Kl-0rLPnPAxlq5pazmz2Iy_g8f479zzsJM9-NfI2BKlLkCEDu_6qJQD0RTBPDEOGiZIopo-cbffP_dzLBOXgaBG5flCHU7hSSL-5CBuu0v2t_AmJaIM">
+<div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium">
+                  클릭하여 상세보기
+                </div>
+</div>
+<!-- Content Description -->
+<div class="flex-1 space-y-2.5">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2.5">
+<h3 class="text-lg font-bold text-[#0D0D0D]">Kurly Allergy Care AX</h3>
+<span class="text-[11px] px-2 py-0.5 bg-[#EBF4F0] text-[#438568] font-medium rounded">Completed</span>
+</div>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+</div>
+<p class="text-sm text-[#666666] leading-relaxed">
+                  가족 맞춤형 알레르기 안전 구매 지원 AI 서비스. 장바구니 내 품목의 성분표를 실시간 OCR 분석하고 사용자 프로필 기반의 안전 대체 식자재를 자동 추천합니다.
+                </p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 백엔드 · 추천 알고리즘</span>
+</div>
+<!-- Action Link -->
+<div class="pt-2">
+<button class="inline-flex items-center text-xs font-semibold text-[#0D0D0D] hover:text-[#438568] transition-colors gap-1.5" onclick="openModal('modal-kurly')">
+<span>View Case Study</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- PROJECT 02: PeakGuard -->
+<article class="p-5 border border-[#E5E5E5] rounded-xl hover:border-gray-400 transition-colors bg-white" data-purpose="project-card">
+<div class="flex flex-col sm:flex-row gap-5 items-start">
+<!-- Placeholder Graphic Frame -->
+<div class="w-full sm:w-[220px] h-[140px] flex-shrink-0 rounded-lg overflow-hidden border border-[#E5E5E5] bg-[#171B22] p-4 flex flex-col justify-between cursor-pointer" onclick="openModal('modal-peakguard')">
+<div class="flex items-center justify-between">
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 서비스 기획 · 데이터 분석</span>
+<span class="w-2 h-2 rounded-full bg-[#438568] animate-pulse"></span>
+</div>
+<div class="space-y-1 font-mono text-[10px] text-gray-400">
+<div class="flex justify-between border-b border-gray-700 pb-1">
+<span>Load Forecast</span>
+<span class="text-white">94.2 kW</span>
+</div>
+<div class="flex justify-between">
+<span>Risk Alert</span>
+<span class="text-amber-400">Moderate</span>
+</div>
+</div>
+<span class="text-[10px] text-center text-gray-400">Click to expand</span>
+</div>
+<!-- Content Description -->
+<div class="flex-1 space-y-2.5">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2.5">
+<h3 class="text-lg font-bold text-[#0D0D0D]"><a class="hover:text-[#438568] transition-colors" href="peakguard.html">PeakGuard</a></h3>
+<span class="text-[11px] px-2 py-0.5 bg-gray-100 text-gray-700 font-medium rounded">진행 중</span>
+</div>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 서비스 기획 · 데이터 분석</span>
+</div>
+<p class="text-sm text-[#666666] leading-relaxed">
+                  스마트빌딩 전력 피크 예측 및 의사결정 지원 시스템. 계측 데이터 기반의 피크 시점 시계열 예측과 사전 부하 감축 시나리오를 안내하여 전기요금 절감과 시설 안정성을 도모합니다.
+                </p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 서비스 기획 · 데이터 분석</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 서비스 기획 · 데이터 분석</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 서비스 기획 · 데이터 분석</span>
+<span class="text-[13px] font-normal text-[#8E8E8E]">Role: 서비스 기획 · 데이터 분석</span>
+</div>
+<!-- Action Link -->
+<div class="pt-2">
+<a class="inline-flex items-center text-xs font-semibold text-[#0D0D0D] hover:text-[#438568] transition-colors gap-1.5" href="peakguard.html">
+<span>View Project Specs</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- ============================================== -->
+<!-- SECTION 05: WORKFLOW                           -->
+<!-- ============================================== -->
+<section class="space-y-6 pt-6 border-t border-[#E5E5E5] scroll-mt-6" data-purpose="workflow-section" id="workflow">
+<header class="space-y-1"><span class="text-xs font-medium text-[#8E8E8E] tracking-wider">05 / WORKFLOW</span><h2 class="text-2xl font-semibold tracking-tight text-[#0D0D0D]" style="line-height: 1.35; letter-spacing: -0.025em;">How I Work</h2></header>
+<!-- 4-step Process Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-4 border border-[#E5E5E5] rounded-xl bg-white space-y-2 relative">
+<span class="text-xs font-mono font-semibold text-[#438568]">01 / Discover</span>
+<h3 class="text-sm font-bold text-[#0D0D0D]">문제 발견 &amp; 요구분석</h3>
+<p class="text-xs text-[#666666] leading-relaxed">
+              현장 업무와 데이터 속에서 비효율과 병목 현상을 파악하고 사용자의 핵심 요구사항을 정의합니다.
+            </p>
+</div>
+<div class="p-4 border border-[#E5E5E5] rounded-xl bg-white space-y-2">
+<span class="text-xs font-mono font-semibold text-[#438568]">02 / Plan</span>
+<h3 class="text-sm font-bold text-[#0D0D0D]">서비스 기획 &amp; 설계</h3>
+<p class="text-xs text-[#666666] leading-relaxed">
+              사용자 시나리오와 프로세스를 구조화하고 실현 가능한 기술 스택과 문제 해결 파이프라인을 기획합니다.
+            </p>
+</div>
+<div class="p-4 border border-[#E5E5E5] rounded-xl bg-white space-y-2">
+<span class="text-xs font-mono font-semibold text-[#438568]">03 / Build</span>
+<h3 class="text-sm font-bold text-[#0D0D0D]">기술 구현 &amp; 협업</h3>
+<p class="text-xs text-[#666666] leading-relaxed">
+              신속한 프로토타이핑과 견고한 백엔드/AI 모델 개발을 통해 팀원들과 기민하게 소통하며 솔루션을 완성합니다.
+            </p>
+</div>
+<div class="p-4 border border-[#E5E5E5] rounded-xl bg-white space-y-2">
+<span class="text-xs font-mono font-semibold text-[#438568]">04 / Validate</span>
+<h3 class="text-sm font-bold text-[#0D0D0D]">검증 &amp; 피드백 반영</h3>
+<p class="text-xs text-[#666666] leading-relaxed">
+              결과 지표를 측정하고 사용자 피드백을 수렴하여 지속 가능한 개선 사이클을 만듭니다.
+            </p>
+</div>
+</div>
+</section>
+<!-- BEGIN: Footer -->
+<footer class="pt-10 border-t border-[#F2F2F2] text-center pb-12" data-purpose="site-footer">
+<p class="text-xs text-[#8E8E8E] font-normal tracking-widest uppercase">© 2026 YEONWOO. PORTFOLIO</p>
+</footer>
+<!-- END: Footer -->
+</main>
+<!-- END: MainContentArea -->
+</div>
+<!-- ============================================== -->
+<!-- MODAL: KURLY PROJECT DETAIL                    -->
+<!-- ============================================== -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" id="modal-kurly">
+<div class="bg-white max-w-2xl w-full rounded-2xl border border-[#E5E5E5] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in">
+<div class="p-4 sm:p-5 border-b border-[#E5E5E5] flex items-center justify-between">
+<div>
+<h3 class="text-base sm:text-lg font-bold text-[#0D0D0D]">Kurly Allergy Care AX</h3>
+<p class="text-xs text-gray-500">가족 맞춤형 알레르기 안전 구매 지원 AI 서비스</p>
+</div>
+<button class="text-gray-400 hover:text-black p-1 text-xl font-mono leading-none" onclick="closeModal('modal-kurly')">×</button>
+</div>
+<div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm">
+<div class="rounded-lg overflow-hidden border border-[#E5E5E5]">
+<img alt="Kurly Screenshot Preview" class="w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAShcN7q71k4UVjaxC_l5UsnBEyDh-i5xV-9Q3qC1x8azKsrRJtEOIdr6OOUpPBc8N6qugQ2iNTINs1yc6QkAwHFWwACJgnwM5SZEvn-Wu1jFipgK1qp2JZ8I7OxKAE5vENwW8DegzJ2Lhrvha1uQSeifWc6bFkOt4_elxYn8ZrkuvKBkOhoZkFI_TRMCOagfBwHjS-IASGCh6OqSZ8TOxApBGbcSicwVn4VSxNANU">
+</div>
+<div class="space-y-3">
+<h4 class="font-bold text-xs uppercase text-[#438568] tracking-wider font-mono">Project Summary</h4>
+<p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+            마켓컬리 장바구니 화면에서 등록된 가족의 알레르기 유발 항원을 즉각 감지하고 안전 대체 식자재를 추천하는 지능형 사이드바 확장 기능입니다. 성분 텍스트의 불규칙성을 극복하기 위해 OCR과 맞춤형 NER 모델을 접목했습니다.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-3 text-xs">
+<div class="p-3 bg-gray-50 rounded border border-gray-100">
+<span class="font-semibold text-gray-800 block">역할</span>
+<span class="text-gray-600">백엔드 API 구축 및 추천 파이프라인 개발</span>
+</div>
+<div class="p-3 bg-gray-50 rounded border border-gray-100">
+<span class="font-semibold text-gray-800 block">핵심 기술</span>
+<span class="text-gray-600">FastAPI, LangGraph, OCR, SQLite</span>
+</div>
+</div>
+<div class="pt-2 flex justify-end gap-3">
+<a class="px-4 py-2 bg-[#0D0D0D] text-white text-xs font-medium rounded hover:bg-black/90 transition-colors" href="kurly.html">
+            상세 페이지 열기 (kurly.html)
+          </a>
+<button class="px-4 py-2 border border-gray-300 text-xs text-gray-600 rounded hover:bg-gray-50" onclick="closeModal('modal-kurly')">
+            닫기
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- MODAL: PEAKGUARD PROJECT DETAIL                -->
+<!-- ============================================== -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" id="modal-peakguard">
+<div class="bg-white max-w-xl w-full rounded-2xl border border-[#E5E5E5] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+<div class="p-4 sm:p-5 border-b border-[#E5E5E5] flex items-center justify-between">
+<div>
+<h3 class="text-base sm:text-lg font-bold text-[#0D0D0D]">PeakGuard</h3>
+<p class="text-xs text-gray-500">스마트빌딩 전력 피크 예측 및 의사결정 지원 시스템</p>
+</div>
+<button class="text-gray-400 hover:text-black p-1 text-xl font-mono leading-none" onclick="closeModal('modal-peakguard')">×</button>
+</div>
+<div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm">
+<div class="space-y-2">
+<h4 class="font-bold text-xs uppercase text-[#438568] tracking-wider font-mono">Overview</h4>
+<p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+            건물 관리자가 실시간 피크 부하 위험에 선제 대응할 수 있도록 시계열 예측과 사전 부하 감축 규칙을 제공하는 솔루션입니다.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-3 text-xs">
+<div class="p-3 bg-gray-50 rounded border border-gray-100">
+<span class="font-semibold text-gray-800 block">역할</span>
+<span class="text-gray-600">서비스 기획 · 데이터 탐색 및 피처 엔지니어링</span>
+</div>
+<div class="p-3 bg-gray-50 rounded border border-gray-100">
+<span class="font-semibold text-gray-800 block">상태</span>
+<span class="text-gray-600">모델링 및 인터페이스 검증 진행 중</span>
+</div>
+</div>
+<div class="pt-2 flex justify-end gap-3">
+<a class="px-4 py-2 bg-[#0D0D0D] text-white text-xs font-medium rounded hover:bg-black/90 transition-colors" href="peakguard.html">
+            상세 페이지 열기 (peakguard.html)
+          </a>
+<button class="px-4 py-2 border border-gray-300 text-xs text-gray-600 rounded hover:bg-gray-50" onclick="closeModal('modal-peakguard')">
+            닫기
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification (for Resume/Events) -->
+
+<!-- ============================================== -->
+<!-- JAVASCRIPT: TERMINAL EMULATOR & UTILITIES      -->
+<!-- ============================================== -->
+<script data-purpose="interactive-terminal-logic">
+    const terminalInput = document.getElementById('terminal-input');
+    const terminalHistory = document.getElementById('terminal-history');
+
+    // Available commands mapping
+    const COMMANDS = {
+      'help': '사용 가능한 명령어: whoami, about, interests, experience, skills, projects, workflow, clear',
+      'whoami': 'Lee Yeonwoo (이연우) — IT Product Planner & Developer',
+      'about': '문제를 발견하고, 해결을 설계합니다. 연구 및 실무 경험을 바탕으로 기술 솔루션을 구현합니다.',
+      'interests': 'Product Planning · Cloud · Data · Backend · AI Agent',
+      'experience': '스마트인재개발원 (교육 중) | 수성건설 (건설현장관리) | 에이비메디컬 (의료기기 품질관리)',
+      'skills': 'Python, FastAPI, LangGraph, SQL, Machine Learning, Service Planning, Linux, Docker',
+      'projects': 'Kurly Allergy Care AX (완료), PeakGuard (진행 중)',
+      'workflow': '01 Discover -> 02 Plan -> 03 Build -> 04 Validate',
+    };
+
+    function processTerminalCommand() {
+      const rawInput = terminalInput.value.trim();
+      if (!rawInput) return;
+
+      const cmd = rawInput.toLowerCase();
+
+      // Append command prompt line
+      const userLine = document.createElement('div');
+      userLine.innerHTML = `<p class="text-[#86EFAC] font-medium">$ ${escapeHtml(rawInput)}</p>`;
+      
+      if (cmd === 'clear') {
+        terminalHistory.innerHTML = '';
+        terminalInput.value = '';
+        return;
+      }
+
+      // Generate response
+      const responseLine = document.createElement('p');
+      responseLine.className = 'text-[#E2E8F0] mt-0.5';
+
+      if (COMMANDS[cmd]) {
+        responseLine.innerText = COMMANDS[cmd];
+      } else {
+        responseLine.className = 'text-red-400 mt-0.5';
+        responseLine.innerText = `command not found: ${rawInput}. Type 'help' for available commands.`;
+      }
+
+      userLine.appendChild(responseLine);
+      terminalHistory.appendChild(userLine);
+
+      // Scroll to bottom
+      terminalHistory.scrollTop = terminalHistory.scrollHeight;
+      terminalInput.value = '';
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+  </script>
+<script data-purpose="ui-interactions">
+    // Accordion toggle
+    function toggleAccordion(id) {
+      const content = document.getElementById(`content-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      const isHidden = content.classList.contains('hidden');
+      
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.innerText = '−';
+      } else {
+        content.classList.add('hidden');
+        icon.innerText = '+';
+      }
+    }
+
+    // Modal controls
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Close modal on click outside
+    window.addEventListener('click', (e) => {
+      ['modal-kurly', 'modal-peakguard'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (e.target === modal) {
+          closeModal(id);
+        }
+      });
+    });
+
+    // Close modal with Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('modal-kurly');
+        closeModal('modal-peakguard');
+      }
+    });
+
+    // Resume button feedback toast
+    function handleResumeClick() {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.innerText = '이력서 파일이 준비되었습니다. 곧 다운로드가 진행됩니다.';
+      
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    // Scrollspy for active sidebar navigation item
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.sidebar-nav-link');
+
+      function updateActiveNav() {
+        let currentSectionId = '';
+        const scrollPosition = window.scrollY + 120;
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            currentSectionId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          const target = link.getAttribute('data-target');
+          if (target === currentSectionId) {
+            link.classList.add('text-[#0D0D0D]', 'bg-[#F4F4F5]', 'font-medium');
+            link.classList.remove('text-[#666666]');
+          } else {
+            link.classList.remove('text-[#0D0D0D]', 'bg-[#F4F4F5]', 'font-medium');
+            link.classList.add('text-[#666666]');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    });
+  </script>
+
+
+</body></html>
