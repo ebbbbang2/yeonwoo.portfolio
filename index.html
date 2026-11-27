@@ -738,34 +738,48 @@
 
     // Scrollspy for active sidebar navigation item
     document.addEventListener('DOMContentLoaded', () => {
-      const sections = document.querySelectorAll('main section[id]');
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
       const navLinks = document.querySelectorAll('.sidebar-nav-link');
+      if (!sections.length) return;
 
       function updateActiveNav() {
-        let currentSectionId = '';
-        const scrollPosition = window.scrollY + 120;
+        const root = document.scrollingElement || document.documentElement;
+        const maxScroll = root.scrollHeight - window.innerHeight;
+        const activationLine = Math.max(120, window.innerHeight * 0.3);
+        let currentSectionId = sections[0].id;
 
+        // Keep the previous section active in the gaps between sections.
         sections.forEach(section => {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-            currentSectionId = section.getAttribute('id');
+          if (section.getBoundingClientRect().top <= activationLine) {
+            currentSectionId = section.id;
           }
         });
 
+        // The last section may never reach the activation line.
+        if (maxScroll > 0 && root.scrollTop >= maxScroll - 4) {
+          currentSectionId = sections[sections.length - 1].id;
+        }
+
         navLinks.forEach(link => {
-          const target = link.getAttribute('data-target');
-          if (target === currentSectionId) {
-            link.classList.add('text-[#0D0D0D]', 'bg-[#F4F4F5]', 'font-medium');
-            link.classList.remove('text-[#666666]');
-          } else {
-            link.classList.remove('text-[#0D0D0D]', 'bg-[#F4F4F5]', 'font-medium');
-            link.classList.add('text-[#666666]');
-          }
+          const active = link.getAttribute('data-target') === currentSectionId;
+          link.classList.toggle('text-[#0D0D0D]', active);
+          link.classList.toggle('bg-[#F4F4F5]', active);
+          link.classList.toggle('font-medium', active);
+          link.classList.toggle('text-[#666666]', !active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         });
       }
 
       window.addEventListener('scroll', updateActiveNav, { passive: true });
+      window.addEventListener('resize', updateActiveNav);
+      window.addEventListener('pageshow', updateActiveNav);
+      window.addEventListener('load', updateActiveNav);
+      if (document.fonts) document.fonts.ready.then(updateActiveNav);
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(updateActiveNav);
+        observer.observe(document.querySelector('main'));
+      }
       updateActiveNav();
     });
   </script>
